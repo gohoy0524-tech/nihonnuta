@@ -1,0 +1,10 @@
+{
+  "netease_api": {
+    "base_url": "http://localhost:3000",
+    "phone": "18091446835",
+    "password": "1314521Gohoy",
+    "email": "2738430398@qq.com",
+    "need_login": true
+  }
+}
+
