@@ -38,10 +38,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# 网易云API子模块（作为git子模块处理）
-# 如果neteasecloudmusicapi是git子模块，则不需要忽略
-# 如果直接包含在项目中，则忽略其.git目录
-neteasecloudmusicapi/.git
+# 网易云API子模块
+# neteasecloudmusicapi 作为 git 子模块处理，不需要额外配置
 
 # Python
 __pycache__/
