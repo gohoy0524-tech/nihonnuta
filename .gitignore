@@ -66,3 +66,4 @@ ENV/
 *.pyc
 __pycache__/
 
+public/dict/
