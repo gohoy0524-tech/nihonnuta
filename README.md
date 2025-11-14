@@ -15,6 +15,7 @@
 - 📝 歌词同步：歌词与音频同步显示
 - 💾 缓存机制：歌词和音频缓存到 Supabase
 - 🔐 登录功能：支持验证码和二维码登录
+- 📚 词汇学习：LLM 自动分词、生词识别、难度标注、Anki卡片制作
 
 ## 技术栈
 
@@ -118,6 +119,19 @@ npm run dev
 - `GET /api/lyrics?song=xxx` - 搜索并获取歌词（带缓存）
 - `GET /api/audio?songId=xxx` - 获取音频 URL（服务器端代理到3000）
 
+## 词汇学习功能
+
+项目集成了日语词汇学习和记忆卡片制作功能：
+
+- **自动分词**：使用 LLM 对歌词进行自动分词
+- **生词识别**：自动识别生词并标注难度级别
+- **翻译功能**：使用 LLM 进行单词翻译
+- **词汇收藏**：点击单词旁的⭐按钮收藏词汇
+- **Anki集成**：支持导出到Anki制作记忆卡片
+- **CSV导出**：支持导出为CSV格式
+
+详细使用说明请参考 [LLM_TOKENIZATION.md](./LLM_TOKENIZATION.md)
+
 ## 项目结构
 
 ```
@@ -133,13 +147,21 @@ src/
 │   │   ├── login-dialog-direct.tsx  # 登录对话框
 │   │   ├── user-avatar.tsx          # 用户头像
 │   │   ├── lyric-search.tsx         # 歌词搜索
-│   │   └── lyric-player.tsx         # 歌词播放器
+│   │   ├── lyric-player.tsx         # 歌词播放器
+│   │   └── vocab-collector.tsx      # 词汇收藏器
 │   └── ui/                # UI 组件
 └── lib/
     ├── api/
     │   └── netease.ts     # 服务器端API客户端
     ├── db/                 # 数据库操作
-    └── storage/            # 存储操作
+    ├── storage/            # 存储操作
+    └── utils/
+        ├── jlpt-analyzer.ts    # 词汇分析器
+        └── vocab-storage.ts    # 词汇存储
+public/
+├── data/                   # 词汇数据
+│   ├── jlpt-vocab.json
+│   └── jlpt-phrases.json
 ```
 
 ## 注意事项
@@ -178,3 +200,13 @@ git submodule add <neteasecloudmusicapi-repo-url> neteasecloudmusicapi
 ```bash
 git clone --recurse-submodules <repo-url>
 ```
+
+### LLM 分词和翻译
+
+项目使用大模型（LLM）进行日语分词和翻译，提供更准确的结果：
+
+1. **配置环境变量**：在 `.env.local` 中设置 `LLM_API_KEY`
+2. **自动分词**：歌词加载后自动进行分词和生词识别
+3. **翻译功能**：点击单词可查看翻译
+
+详细说明请参考 [LLM_TOKENIZATION.md](./LLM_TOKENIZATION.md)

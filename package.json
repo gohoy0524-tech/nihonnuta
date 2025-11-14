@@ -8,7 +8,13 @@
     "start": "next start -p 3001",
     "lint": "next lint",
     "mcp:install": "./install-mcp.sh",
-    "mcp:install:win": "powershell -ExecutionPolicy Bypass -File ./install-mcp.ps1"
+    "mcp:install:win": "powershell -ExecutionPolicy Bypass -File ./install-mcp.ps1",
+    "test:tokenize": "tsx scripts/test-tokenization.ts",
+    "test:tokenize:detailed": "tsx scripts/test-tokenization-detailed.ts",
+    "test:analyze-lyrics": "tsx scripts/test-analyze-lyrics.ts",
+    "test:lyrics-tokenize": "tsx scripts/test-lyrics-tokenization.ts",
+    "test:llm-direct": "tsx scripts/test-llm-direct.ts",
+    "test:llm-long": "tsx scripts/test-llm-long-text.ts"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.11",
@@ -32,11 +38,13 @@
     "@types/react": "^18.2.61",
     "@types/react-dom": "^18.2.19",
     "autoprefixer": "^10.4.18",
+    "dotenv": "^17.2.3",
     "eslint": "^8.56.0",
     "eslint-config-next": "14.2.5",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.1",
     "tailwindcss-animate": "^1.0.7",
+    "tsx": "^4.20.6",
     "typescript": "^5.3.3"
   }
 }

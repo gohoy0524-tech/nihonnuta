@@ -56,3 +56,13 @@ ENV/
 *.swo
 *~
 
+# 配置文件（包含敏感信息）
+config.json
+
+# Python 虚拟环境
+venv/
+env/
+ENV/
+*.pyc
+__pycache__/
+
